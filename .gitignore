@@ -6,14 +6,14 @@ front/yarn-debug.log*
 front/yarn-error.log*
 front/pnpm-debug.log*
 front/lerna-debug.log*
-front/
+ 
 front/node_modules
 front/dist
 front/dist-ssr
 front/*.local
 front/.env
 front/save-codes
-front/
+
 front/# Editor directories and files
 front/.vscode/*
 front/!.vscode/extensions.json
@@ -33,14 +33,14 @@ back/yarn-debug.log*
 back/yarn-error.log*
 back/pnpm-debug.log*
 back/lerna-debug.log*
-back/
+ 
 back/node_modules
 back/dist
 back/dist-ssr
 back/*.local
 back/.env
 back/save-codes
-back/
+ 
 back/# Editor directories and files
 back/.vscode/*
 back/!.vscode/extensions.json
