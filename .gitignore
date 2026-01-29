@@ -1,26 +1,53 @@
 # Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+front/logs
+front/*.log
+front/npm-debug.log*
+front/yarn-debug.log*
+front/yarn-error.log*
+front/pnpm-debug.log*
+front/lerna-debug.log*
+front/
+front/node_modules
+front/dist
+front/dist-ssr
+front/*.local
+front/.env
+front/save-codes
+front/
+front/# Editor directories and files
+front/.vscode/*
+front/!.vscode/extensions.json
+front/.idea
+front/.DS_Store
+front/*.suo
+front/*.ntvs*
+front/*.njsproj
+front/*.sln
+front/*.sw?
 
-node_modules
-dist
-dist-ssr
-*.local
-.env
-save-codes
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# Logs
+back/logs
+back/*.log
+back/npm-debug.log*
+back/yarn-debug.log*
+back/yarn-error.log*
+back/pnpm-debug.log*
+back/lerna-debug.log*
+back/
+back/node_modules
+back/dist
+back/dist-ssr
+back/*.local
+back/.env
+back/save-codes
+back/
+back/# Editor directories and files
+back/.vscode/*
+back/!.vscode/extensions.json
+back/.idea
+back/.DS_Store
+back/*.suo
+back/*.ntvs*
+back/*.njsproj
+back/*.sln
+back/*.sw?
