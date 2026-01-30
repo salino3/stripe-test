@@ -12,7 +12,6 @@ export const CheckoutForm = () => {
   const [cardError, setCardError] = useState<string | null>(null);
   const [isCardComplete, setIsCardComplete] = useState(false);
 
-  // 1. Manage currency state (default to 'eur')
   const [currency] = useState("eur");
 
   const handleChange = (event: any) => {
@@ -22,21 +21,19 @@ export const CheckoutForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!stripe || !elements) return;
 
     setProcessing(true);
 
     try {
-      // 2. Send both amount and currency to the backend
       const response = await fetch(
         `${import.meta.env.VITE_APP_BASE_URL}${import.meta.env.VITE_APP_API_URL_PAYMENT}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            amount: 2000,
-            currency: currency, // Sending the currency here
+            amount: 1000,
+            currency: currency,
           }),
         },
       );
@@ -77,12 +74,37 @@ export const CheckoutForm = () => {
         Complete Purchase
       </h2>
 
+      <div className="inputGroup">
+        <label htmlFor="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="John Doe"
+          required
+        />
+      </div>
+
+      <div className="inputGroup">
+        <label htmlFor="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="john@example.com"
+          required
+        />
+      </div>
+
       <div className="boxCardData">
         <label>Card data</label>
         <div className="stylesCardElement">
           <CardElement
             onChange={handleChange}
             options={{
+              hidePostalCode: false, // Ensure this is false to see it
               style: {
                 base: {
                   fontSize: "16px",
@@ -100,8 +122,7 @@ export const CheckoutForm = () => {
       </div>
 
       <button disabled={!stripe || processing || !isCardComplete}>
-        {/* 3. Update UI to show the correct currency symbol */}
-        {processing ? "Processing..." : `Pay 20.00 ${currency.toUpperCase()}`}
+        {processing ? "Processing..." : `Pay 10.00 ${currency.toUpperCase()}`}
       </button>
     </form>
   );
