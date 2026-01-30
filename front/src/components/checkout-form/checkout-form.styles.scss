@@ -48,10 +48,12 @@
   .boxCardData {
     display: flex;
     flex-direction: column;
-    justify-content: stretch;
-    align-items: stretch;
+    justify-content: center;
+    align-items: center;
     gap: 0.5rem; // Reduced gap for label-to-input
     min-width: 300px;
+    width: 100%;
+    max-width: 475px;
 
     .stylesCardElement {
       display: block;
