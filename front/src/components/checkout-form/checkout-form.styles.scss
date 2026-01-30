@@ -1,0 +1,24 @@
+#formCheckoutForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  .boxCardData {
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 1rem;
+    min-width: 500px;
+
+    .stylesCardElement {
+      display: flex;
+      flex-direction: row;
+      justify-content: stretch;
+      align-items: stretch;
+      gap: 1rem;
+      min-width: 500px;
+    }
+  }
+}

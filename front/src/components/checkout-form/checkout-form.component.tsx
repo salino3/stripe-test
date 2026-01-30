@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import "./checkout-form.styles.scss";
 
 export const CheckoutForm = () => {
   const stripe = useStripe();
@@ -71,19 +72,14 @@ export const CheckoutForm = () => {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="p-6 bg-white shadow-lg rounded-lg max-w-md w-full border"
-    >
+    <form onSubmit={handleSubmit} id="formCheckoutForm">
       <h2 className="text-xl font-bold mb-4 text-gray-800">
         Complete Purchase
       </h2>
 
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Card data
-        </label>
-        <div className="p-3 border rounded bg-gray-50 border-gray-300">
+      <div className="boxCardData">
+        <label>Card data</label>
+        <div className="stylesCardElement">
           <CardElement
             onChange={handleChange}
             options={{
@@ -103,10 +99,7 @@ export const CheckoutForm = () => {
         )}
       </div>
 
-      <button
-        disabled={!stripe || processing || !isCardComplete}
-        className="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 disabled:bg-gray-400 transition-colors"
-      >
+      <button disabled={!stripe || processing || !isCardComplete}>
         {/* 3. Update UI to show the correct currency symbol */}
         {processing ? "Processing..." : `Pay 20.00 ${currency.toUpperCase()}`}
       </button>
