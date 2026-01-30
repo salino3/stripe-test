@@ -13,14 +13,16 @@ app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
 
 app.post("/create-payment-intent", async (req: Request, res: Response) => {
-  const { amount } = req.body;
+  const { amount, currency = "eur" } = req.body;
 
   console.log(`[Server]: Received payment request for amount: ${amount}`);
 
   try {
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amount,
-      currency: "eur",
+      currency: currency, // Now uses the variable
+      // Recommended: add automatic_payment_methods for better compatibility
+      automatic_payment_methods: { enabled: true },
     });
 
     res.json({ clientSecret: paymentIntent.client_secret });
