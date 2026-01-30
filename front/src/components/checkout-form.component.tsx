@@ -11,6 +11,9 @@ export const CheckoutForm = () => {
   const [cardError, setCardError] = useState<string | null>(null);
   const [isCardComplete, setIsCardComplete] = useState(false);
 
+  // 1. Manage currency state (default to 'eur')
+  const [currency] = useState("eur");
+
   const handleChange = (event: any) => {
     setCardError(event.error ? event.error.message : "");
     setIsCardComplete(event.complete);
@@ -24,13 +27,16 @@ export const CheckoutForm = () => {
     setProcessing(true);
 
     try {
-      // 1. Call to your backend to create the PaymentIntent
+      // 2. Send both amount and currency to the backend
       const response = await fetch(
         `${import.meta.env.VITE_APP_BASE_URL}${import.meta.env.VITE_APP_API_URL_PAYMENT}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: 2000 }),
+          body: JSON.stringify({
+            amount: 2000,
+            currency: currency, // Sending the currency here
+          }),
         },
       );
 
@@ -39,7 +45,6 @@ export const CheckoutForm = () => {
 
       if (!cardElement) return;
 
-      // 2. Confirm payment
       const result = await stripe.confirmCardPayment(clientSecret, {
         payment_method: {
           card: cardElement,
@@ -71,34 +76,8 @@ export const CheckoutForm = () => {
       className="p-6 bg-white shadow-lg rounded-lg max-w-md w-full border"
     >
       <h2 className="text-xl font-bold mb-4 text-gray-800">
-        Complete Purchase" or "Checkout
+        Complete Purchase
       </h2>
-
-      <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Full name
-        </label>
-        <input
-          type="text"
-          className="w-full p-2 border rounded focus:ring-2 focus:ring-indigo-500 outline-none"
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Juan Pérez"
-          required
-        />
-      </div>
-
-      <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Email
-        </label>
-        <input
-          type="email"
-          className="w-full p-2 border rounded focus:ring-2 focus:ring-indigo-500 outline-none"
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="juan@email.com"
-          required
-        />
-      </div>
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -128,7 +107,8 @@ export const CheckoutForm = () => {
         disabled={!stripe || processing || !isCardComplete}
         className="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 disabled:bg-gray-400 transition-colors"
       >
-        {processing ? "Processing..." : "Pay 20.00€"}
+        {/* 3. Update UI to show the correct currency symbol */}
+        {processing ? "Processing..." : `Pay 20.00 ${currency.toUpperCase()}`}
       </button>
     </form>
   );
