@@ -104,7 +104,7 @@ export const CheckoutForm = () => {
           <CardElement
             onChange={handleChange}
             options={{
-              hidePostalCode: false, // Ensure this is false to see it
+              hidePostalCode: false,
               style: {
                 base: {
                   fontSize: "16px",
@@ -116,9 +116,10 @@ export const CheckoutForm = () => {
             }}
           />
         </div>
-        {cardError && (
-          <div className="text-red-500 text-xs mt-2">{cardError}</div>
-        )}
+
+        <div className="errorContainer">
+          {cardError && <span className="errorMessage">{cardError}</span>}
+        </div>
       </div>
 
       <button disabled={!stripe || processing || !isCardComplete}>
