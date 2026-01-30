@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import "./checkout-form.styles.scss";
 
 export const CheckoutForm = () => {
   const stripe = useStripe();
@@ -11,7 +12,6 @@ export const CheckoutForm = () => {
   const [cardError, setCardError] = useState<string | null>(null);
   const [isCardComplete, setIsCardComplete] = useState(false);
 
-  // 1. Manage currency state (default to 'eur')
   const [currency] = useState("eur");
 
   const handleChange = (event: any) => {
@@ -21,21 +21,19 @@ export const CheckoutForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!stripe || !elements) return;
 
     setProcessing(true);
 
     try {
-      // 2. Send both amount and currency to the backend
       const response = await fetch(
         `${import.meta.env.VITE_APP_BASE_URL}${import.meta.env.VITE_APP_API_URL_PAYMENT}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            amount: 2000,
-            currency: currency, // Sending the currency here
+            amount: 1000,
+            currency: currency,
           }),
         },
       );
@@ -71,22 +69,42 @@ export const CheckoutForm = () => {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="p-6 bg-white shadow-lg rounded-lg max-w-md w-full border"
-    >
+    <form onSubmit={handleSubmit} id="formCheckoutForm">
       <h2 className="text-xl font-bold mb-4 text-gray-800">
         Complete Purchase
       </h2>
 
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Card data
-        </label>
-        <div className="p-3 border rounded bg-gray-50 border-gray-300">
+      <div className="inputGroup">
+        <label htmlFor="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="John Doe"
+          required
+        />
+      </div>
+
+      <div className="inputGroup">
+        <label htmlFor="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="john@example.com"
+          required
+        />
+      </div>
+
+      <div className="boxCardData">
+        <label>Card data</label>
+        <div className="stylesCardElement">
           <CardElement
             onChange={handleChange}
             options={{
+              hidePostalCode: false,
               style: {
                 base: {
                   fontSize: "16px",
@@ -98,17 +116,14 @@ export const CheckoutForm = () => {
             }}
           />
         </div>
-        {cardError && (
-          <div className="text-red-500 text-xs mt-2">{cardError}</div>
-        )}
+
+        <div className="errorContainer">
+          {cardError && <span className="errorMessage">{cardError}</span>}
+        </div>
       </div>
 
-      <button
-        disabled={!stripe || processing || !isCardComplete}
-        className="w-full bg-indigo-600 text-white py-2 rounded-md font-semibold hover:bg-indigo-700 disabled:bg-gray-400 transition-colors"
-      >
-        {/* 3. Update UI to show the correct currency symbol */}
-        {processing ? "Processing..." : `Pay 20.00 ${currency.toUpperCase()}`}
+      <button disabled={!stripe || processing || !isCardComplete}>
+        {processing ? "Processing..." : `Pay 10.00 ${currency.toUpperCase()}`}
       </button>
     </form>
   );
